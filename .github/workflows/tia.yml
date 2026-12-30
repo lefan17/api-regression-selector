@@ -37,7 +37,7 @@ jobs:
 
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # git diff base...HEAD 需要两侧的历史都在本地，浅克隆会让它退化成
           # 「找不到 base」→ 全量兜底。这里必须 fetch-depth: 0。
