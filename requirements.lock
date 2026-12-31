@@ -53,7 +53,7 @@ harfile==0.5.0
     # via schemathesis
 httpcore==1.0.9
     # via httpx
-httpx==0.28.1
+httpx==0.29.0
     # via -r requirements.txt
 hypothesis==6.169.1
     # via
@@ -99,6 +99,7 @@ pluggy==1.6.0
     #   allure-python-commons
     #   pytest
     #   pytest-cov
+    #   pytest-xdist
 pydantic==2.14.1
     # via
     #   -r requirements.txt
