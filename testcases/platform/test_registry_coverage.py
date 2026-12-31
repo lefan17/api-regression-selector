@@ -324,7 +324,11 @@ def test_collect_cases_raises_when_child_fails_and_yields_no_nodeids() -> None:
     assert any(f"returncode: {code}" in message for code in (1, 4))
     assert "returncode: 5" not in message
     assert "no_such_plugin_xyz" in message
-    assert "ImportError" in message, "异常要带子进程 stderr 的尾部，否则排查时等于没拿到现场"
+    # pytest 9.1 输出 ``ImportError: Error importing plugin ...``，9.2 改为
+    # ``ERROR: Error importing plugin ...: No module named ...``；两种格式都保留了现场。
+    assert ("ImportError" in message) or ("No module named" in message), (
+        "异常要带子进程 stderr 的尾部，否则排查时等于没拿到现场"
+    )
 
 
 def test_collect_cases_returns_empty_only_for_the_zero_collection_exit_code(tmp_path) -> None:
