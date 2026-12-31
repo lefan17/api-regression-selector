@@ -31,7 +31,7 @@ pytest-rerunfailures==16.7
 
 # === 接口测试 ===
 requests==2.34.2
-PyYAML==6.0.3
+PyYAML==6.0.5
 jsonschema==4.26.0
 # httpx：traffic-replay 子项目直接用（traffic-replay/replay/player.py:30 `import httpx`、
 # :206 `httpx.AsyncClient`），而 CI test job 的「运行流量回放子项目自测」那一步跑的就是它，
@@ -43,7 +43,7 @@ jsonschema==4.26.0
 httpx==0.29.0
 
 # === UI 测试 ===
-playwright==1.64.0
+playwright==1.66.1
 pytest-playwright==0.10.0
 
 # === Mock 后端（testcases/mes/ 的业务全链路用例需要，见 mock_server/） ===
